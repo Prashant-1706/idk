@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manvi - Best Friends to Lovers ❤️</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fallback/Floating Hearts Canvas Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Settings Button (Gear) -->
+    <button id="settings-toggle" class="floating-btn settings-btn" title="Customize Our Story">
+        <i class="fa-solid fa-gear"></i>
+    </button>
+
+    <!-- Customization Settings Drawer -->
+    <div id="settings-drawer" class="settings-drawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-heart-pulse"></i> Customize Our Story</h3>
+            <button id="close-settings" class="close-btn">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <div class="form-group">
+                <label for="input-date">Anniversary Date:</label>
+                <input type="date" id="input-date" value="">
+            </div>
+            <div class="form-group">
+                <label for="input-name">Name (Her Nickname):</label>
+                <input type="text" id="input-name" value="">
+            </div>
+            <div class="form-group">
+                <label for="input-welcome">Welcome Message:</label>
+                <textarea id="input-welcome" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="input-password">Secret Password:</label>
+                <input type="password" id="input-password" value="">
+            </div>
+            <button id="save-settings-btn" class="primary-btn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Memories
+            </button>
+            <p id="settings-status" class="status-msg"></p>
+        </div>
+    </div>
+
+    <!-- Music Player Widget -->
+    <div class="music-widget">
+        <div class="vinyl-container">
+            <img id="vinyl-disc" src="hearts.gif" alt="Music Disc">
+            <i class="fa-solid fa-music music-note-icon"></i>
+        </div>
+        <div class="music-details">
+            <span class="track-title">I Wanna Be Yours</span>
+            <span class="track-status">Paused</span>
+        </div>
+        <button id="play-pause-btn" class="play-btn">
+            <i class="fa-solid fa-play"></i>
+        </button>
+        <!-- Audio Source -->
+        <audio id="bg-audio" loop src="music.mp3"></audio>
+    </div>
+
+    <!-- Hero Landing Page -->
+    <header class="hero-section" id="hero">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content fade-in-up">
+            <div class="photo-frame-container">
+                <div class="sparkles-container"></div>
+                <div class="photo-frame">
+                    <img id="hero-img" src="pic3.jpeg" alt="Manvi">
+                </div>
+            </div>
+            <h1 class="love-title">For <span id="display-name">Manvi</span></h1>
+            <!-- Animated Typewriter welcome message will be run here -->
+            <p class="love-subtitle" id="display-welcome"></p>
+            <a href="#counter-section" class="scroll-down-indicator">
+                <span class="scroll-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Love Counter Section -->
+    <section id="counter-section" class="love-counter-section">
+        <div class="container">
+            <div class="glass-card">
+                <div class="heart-icon-badge">
+                    <i class="fa-solid fa-heart animate-beat"></i>
+                </div>
+                <h2 class="section-title">Days of Dating</h2>
+                <div class="counter-display" id="love-days-display">
+                    We've shared <span id="days-count" class="counter-highlight">0</span> beautiful days together
+                </div>
+                <div class="counter-grid">
+                    <div class="counter-item">
+                        <span id="years-num">00</span>
+                        <p>Years</p>
+                    </div>
+                    <div class="counter-item">
+                        <span id="months-num">00</span>
+                        <p>Months</p>
+                    </div>
+                    <div class="counter-item">
+                        <span id="days-num">00</span>
+                        <p>Days</p>
+                    </div>
+                    <div class="counter-item">
+                        <span id="hours-num">00</span>
+                        <p>Hours</p>
+                    </div>
+                    <div class="counter-item">
+                        <span id="minutes-num">00</span>
+                        <p>Mins</p>
+                    </div>
+                    <div class="counter-item">
+                        <span id="seconds-num">00</span>
+                        <p>Secs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Love Meter Section -->
+    <section id="love-meter-section" class="love-meter-section">
+        <div class="container">
+            <div class="glass-card love-meter-card text-center">
+                <div class="meter-icon">
+                    <i class="fa-solid fa-circle-nodes animate-spin-slow"></i>
+                </div>
+                <h2 class="section-title">The Love Calculator</h2>
+                <p class="meter-description">How much do I love Manvi? Click below to calculate in real-time.</p>
+                <div class="meter-action-box">
+                    <button id="love-meter-btn" class="glow-btn">How much do I love Manvi?</button>
+                </div>
+                <div id="meter-results" class="meter-results">
+                    <div id="meter-counter-num" class="meter-counter-num">0%</div>
+                    <div id="meter-final-msg" class="meter-final-msg">"Infinity wasn't enough."</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Wall (Rotating Quotes) -->
+    <section id="memory-wall-section" class="memory-wall-section">
+        <div class="container">
+            <div class="glass-card quote-card text-center">
+                <div class="quote-badge">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+                <h2 class="section-title">Memory Wall</h2>
+                <div class="quote-container">
+                    <p id="rotating-quote" class="rotating-quote"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter-section" class="love-letter-section">
+        <div class="container">
+            <h2 class="section-title text-center"><i class="fa-solid fa-envelope-open-text"></i> A Letter For You</h2>
+            
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-pocket"></div>
+                    <div class="letter" id="letter">
+                        <div class="letter-content">
+                            <p class="letter-salutation">Dear <span id="letter-name">Manvi</span>,</p>
+                            <div class="letter-body" id="letter-body">
+                                <!-- Typed out dynamically via script -->
+                            </div>
+                            <p class="letter-signoff">Forever Yours,<br><span class="sign-name">Your Boyfriend ❤️</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-container text-center">
+                <button id="open-envelope-btn" class="glass-btn">
+                    <i class="fa-solid fa-envelope-open"></i> Open Letter
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Timeline -->
+    <section id="timeline-section" class="timeline-section">
+        <div class="container">
+            <h2 class="section-title text-center"><i class="fa-solid fa-calendar-days"></i> How We Got Here</h2>
+            <div class="timeline" id="timeline-container">
+                <!-- Populated dynamically by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery-section" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title text-center"><i class="fa-solid fa-images"></i> Snapshot of Us</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item glass-card card-rotate-left">
+                    <img src="pic1.jpeg" alt="Manvi 1" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> View Moment</span>
+                    </div>
+                    <div class="photo-caption">Simply Captivating</div>
+                </div>
+                <div class="gallery-item glass-card card-rotate-right">
+                    <img src="pic2.jpeg" alt="Manvi 2" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> View Moment</span>
+                    </div>
+                    <div class="photo-caption">That Radiant Smile</div>
+                </div>
+                <div class="gallery-item glass-card card-rotate-left">
+                    <img src="pic4.jpeg" alt="Manvi 3" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> View Moment</span>
+                    </div>
+                    <div class="photo-caption">Best Friends Forever</div>
+                </div>
+                <div class="gallery-item glass-card card-rotate-right">
+                    <img src="pic5.jpeg" alt="Manvi 4" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> View Moment</span>
+                    </div>
+                    <div class="photo-caption">Lovers and More</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" id="close-lightbox-btn">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Zoomed Photo">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- Final Romantic Statement Section -->
+    <section id="final-screen-section" class="final-screen-section text-center">
+        <div class="container">
+            <div class="glass-card final-card">
+                <div class="photo-frame-container final-photo-frame-container">
+                    <div class="sparkles-container-final"></div>
+                    <div class="photo-frame">
+                        <img id="final-img" src="pic7.jpeg" alt="Manvi Portrait">
+                    </div>
+                </div>
+                <p class="final-statement">
+                    "No matter what title we had—friends, best friends, or lovers—you've always been my favorite person."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secret Lockbox (Password Section) -->
+    <section id="secret-section" class="secret-section">
+        <div class="container">
+            <div class="glass-card lockbox-card text-center">
+                <div class="lock-icon">
+                    <i class="fa-solid fa-lock-open" id="lock-icon-symbol"></i>
+                </div>
+                <h2 class="section-title">The Secret Question</h2>
+                <p>Enter our special secret password to unlock the final box...</p>
+                <div class="password-form">
+                    <input type="password" id="secret-pass-input" placeholder="What is the password?">
+                    <button id="unlock-btn" class="glass-btn"><i class="fa-solid fa-key"></i> Unlock</button>
+                </div>
+                <p id="lockbox-error" class="error-msg"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proposal Area (Hidden until unlocked) -->
+    <div id="proposal-container" class="proposal-container">
+        <div class="proposal-card glass-card text-center">
+            <div class="hearts-explosion">
+                <i class="fa-solid fa-heart floating-p-heart p-1"></i>
+                <i class="fa-solid fa-heart floating-p-heart p-2"></i>
+                <i class="fa-solid fa-heart floating-p-heart p-3"></i>
+                <i class="fa-solid fa-heart floating-p-heart p-4"></i>
+            </div>
+            <h2 id="proposal-heading" class="proposal-heading">Will you stay with me forever? ❤️</h2>
+            <div class="proposal-buttons">
+                <button id="yes-btn" class="proposal-btn yes-btn-design">Yes, Forever!</button>
+                <button id="no-btn" class="proposal-btn no-btn-design">No...</button>
+            </div>
+            <div id="proposal-success-msg" class="proposal-success-msg">
+                <h3>Yay! ❤️</h3>
+                <p>You've made me the happiest person in the universe! My heart is yours forever. 💍💖</p>
+                <img src="hearts.gif" alt="Heartbeat" class="success-heart-gif">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>Created with ❤️ by Prashant | Made for <span id="footer-name">Manvi</span></p>
+    </footer>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
