@@ -1,0 +1,24 @@
+{
+    "anniversary_date": "2026-06-04",
+    "girlfriend_name": "Manvi",
+    "welcome_message": "This is the story of how my best friend became my favorite person.",
+    "secret_password": "love",
+    "secret_message": "Will you stay with me forever? ❤️",
+    "timeline": [
+        {
+            "date": "April 2025",
+            "title": "We Met",
+            "description": "Our paths crossed for the first time. We didn't know it then, but this was the start of everything."
+        },
+        {
+            "date": "April 2025 - June 2026",
+            "title": "One Year of Friendship",
+            "description": "From late-night calls to inside jokes, you became my absolute best friend and the first person I wanted to share everything with."
+        },
+        {
+            "date": "June 4, 2026",
+            "title": "Lovers",
+            "description": "3 days ago, we finally took the leap. My best friend officially became my favorite person, and my heart has never been happier."
+        }
+    ]
+}
